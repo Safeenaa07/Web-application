@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leave Management System</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f7fa;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 500px;
+        background: white;
+        margin: 60px auto;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+      }
+      label {
+        display: block;
+        margin-bottom: 6px;
+        color: #333;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+      }
+      button {
+        width: 100%;
+        padding: 10px;
+        background-color: #007bff;
+        border: none;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+      .summary {
+        margin-top: 20px;
+        background: #f0f0f0;
+        padding: 10px;
+        border-radius: 5px;
+      }
+      .summary p {
+        margin: 5px 0;
+      }
+      .success {
+        text-align: center;
+        color: green;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Leave Management System</h2>
+      <label for="name">Employee Name</label>
+      <input type="text" id="name" placeholder="Enter your name" />
+      <label for="leaveType">Leave Type</label>
+      <select id="leaveType">
+        <option value="casual">Casual Leave</option>
+        <option value="medical">Medical Leave</option>
+      </select>
+      <label for="days">Number of Days</label>
+      <input type="number" id="days" placeholder="Enter days" min="1" />
+      <button onclick="applyLeave()">Apply Leave</button>
+      <p class="success" id="message"></p>
+      <div class="summary">
+        <h4>Available Leaves</h4>
+        <p>Casual Leave: <span id="casualCount">10</span> days</p>
+        <p>Medical Leave: <span id="medicalCount">8</span> days</p>
+      </div>
+    </div>
+    <script>
+      let casualLeave = 10;
+      let medicalLeave = 8;
+      function applyLeave() {
+        let name = document.getElementById("name").value.trim();
+        let leaveType = document.getElementById("leaveType").value;
+        let days = parseInt(document.getElementById("days").value);
+        let msg = document.getElementById("message");
+        if (name === "" || isNaN(days) || days <= 0) {
+          msg.style.color = "red";
+          msg.textContent = "Please enter valid details";
+          return;
+        }
+        if (leaveType === "casual") {
+          if (days <= casualLeave) {
+            casualLeave -= days;
+            document.getElementById("casualCount").textContent = casualLeave;
+            msg.style.color = "green";
+            msg.textContent = `${name}, your casual leave for ${days} day(s) is approved`;
+          } else {
+            msg.style.color = "red";
+            msg.textContent = "Not enough casual leaves available";
+          }
+        } else if (leaveType === "medical") {
+          if (days <= medicalLeave) {
+            medicalLeave -= days;
+            document.getElementById("medicalCount").textContent = medicalLeave;
+            msg.style.color = "green";
+            msg.textContent = `${name}, your medical leave for ${days} day(s) is approved`;
+          } else {
+            msg.style.color = "red";
+            msg.textContent = "Not enough medical leaves available";
+          }
+        }
+        document.getElementById("name").value = "";
+        document.getElementById("days").value = "";
+      }
+    </script>
+  </body>
+</html>

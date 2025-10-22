@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Management Dashboard</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f5f6fa;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 800px;
+        background: white;
+        margin: 50px auto;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+      h2 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+      }
+      form {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      input,
+      select {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        width: 100%;
+      }
+      button {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+      .task-list {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .task-list th,
+      .task-list td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: center;
+      }
+      .task-list th {
+        background-color: #f2f2f2;
+      }
+      .status-pending {
+        color: #e67e22;
+        font-weight: bold;
+      }
+      .status-inprogress {
+        color: #3498db;
+        font-weight: bold;
+      }
+      .status-completed {
+        color: #2ecc71;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Project Management Dashboard</h2>
+      <form id="taskForm">
+        <input type="text" id="taskName" placeholder="Enter new task" />
+        <select id="taskStatus">
+          <option value="pending">Pending</option>
+          <option value="inprogress">In Progress</option>
+          <option value="completed">Completed</option>
+        </select>
+        <button type="submit">Add Task</button>
+      </form>
+      <table class="task-list" id="taskTable">
+        <thead>
+          <tr>
+            <th>Task Name</th>
+            <th>Status</th>
+            <th>Change Status</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <script>
+      const taskForm = document.getElementById("taskForm");
+      const taskTable = document
+        .getElementById("taskTable")
+        .querySelector("tbody");
+      taskForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("taskName").value.trim();
+        const status = document.getElementById("taskStatus").value;
+        if (name === "") return;
+        const row = document.createElement("tr");
+        const nameCell = document.createElement("td");
+        const statusCell = document.createElement("td");
+        const actionCell = document.createElement("td");
+        nameCell.textContent = name;
+        statusCell.textContent =
+          status.charAt(0).toUpperCase() + status.slice(1);
+        statusCell.classList.add(`status-${status}`);
+        const select = document.createElement("select");
+        select.innerHTML = `
+    <option value="pending">Pending</option>
+    <option value="inprogress">In Progress</option>
+    <option value="completed">Completed</option>`;
+        select.value = status;
+        select.addEventListener("change", () => {
+          statusCell.textContent = select.options[select.selectedIndex].text;
+          statusCell.className = "";
+          statusCell.classList.add(`status-${select.value}`);
+        });
+        actionCell.appendChild(select);
+        row.appendChild(nameCell);
+        row.appendChild(statusCell);
+        row.appendChild(actionCell);
+        taskTable.appendChild(row);
+        document.getElementById("taskName").value = "";
+      });
+    </script>
+  </body>
+</html>
